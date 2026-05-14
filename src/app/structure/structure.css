@@ -1,0 +1,162 @@
+.structure-page {
+  background: #d7dfdc;
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+
+.structure-hero {
+  width: 100%;
+  background-image:
+    linear-gradient(rgba(6, 17, 40, 0.45), rgba(6, 17, 40, 0.45)),
+    url("/images/banner.jpg");
+  background-size: cover;
+  background-position: center;
+  border-top: 3px solid #d8a317;
+  border-bottom: 3px solid #d8a317;
+}
+
+.structure-hero-content {
+  max-width: 1350px;
+  margin: 0 auto;
+  padding: 70px 20px;
+}
+
+.hero-subtitle {
+  color: #d8a317;
+  letter-spacing: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.hero-title {
+  color: white;
+  font-size: clamp(48px, 8vw, 86px);
+  font-weight: 900;
+  line-height: 0.95;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.hero-line {
+  width: 120px;
+  height: 4px;
+  background: #d8a317;
+  margin-top: 22px;
+}
+
+.structure-container {
+  max-width: 1350px;
+  margin: 24px auto 0;
+  padding: 0 16px;
+}
+
+.structure-section {
+  background: #ecefed;
+  border: 1px solid #b9c0bd;
+  margin-bottom: 20px;
+}
+
+.section-top {
+  background: #173f7a;
+  border-bottom: 3px solid #d8a317;
+  padding: 14px 20px;
+}
+
+.section-top span {
+  color: white;
+  font-size: 13px;
+  letter-spacing: 4px;
+  font-weight: 700;
+}
+
+.structure-list {
+  padding: 8px 0;
+}
+
+.structure-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  padding: 16px 22px;
+  border-bottom: 1px solid #c8cfcc;
+}
+
+.structure-row:last-child {
+  border-bottom: none;
+}
+
+.role {
+  color: #6f7275;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  text-transform: uppercase;
+  flex: 1;
+}
+
+.name {
+  flex: 1;
+  text-align: right;
+  color: #111;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.1;
+  text-transform: uppercase;
+  font-family: Georgia, serif;
+}
+
+.division-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  padding: 20px;
+}
+
+.division-card {
+  background: #e2e6e4;
+  border-left: 4px solid #173f7a;
+  padding: 18px;
+  color: #111;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: Georgia, serif;
+  text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+  .structure-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .name {
+    text-align: left;
+    font-size: 18px;
+  }
+
+  .division-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  .hero-title {
+    font-size: 48px;
+  }
+
+  .structure-hero-content {
+    padding: 55px 18px;
+  }
+
+  .name {
+    font-size: 16px;
+  }
+
+  .role {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+}
