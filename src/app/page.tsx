@@ -1,25 +1,17 @@
+"use client";
+
 import Link from "next/link";
 import Navbar from "@/components/navbar/Navbar";
-
-const quickBox = {
-  display: "block",
-  background: "#dcdedd",
-  padding: "18px 20px",
-  textDecoration: "none",
-  color: "#111",
-  fontWeight: 700,
-  marginBottom: "12px",
-  borderLeft: "4px solid #163f79",
-  textTransform: "uppercase" as const,
-  letterSpacing: "1px",
-};
 
 export default function HomePage() {
   return (
     <main
       style={{
-        background: "#d7dfdc",
+        background: "#cfd4d1",
         minHeight: "100vh",
+        fontFamily: "Arial",
+        overflowX: "hidden",
+        width: "100%",
       }}
     >
       <Navbar />
@@ -27,136 +19,192 @@ export default function HomePage() {
       {/* HERO */}
       <section
         style={{
-          width: "100%",
-          minHeight: "620px",
-          backgroundImage:
-            "linear-gradient(rgba(4,10,25,0.70), rgba(4,10,25,0.84)), url('/images/banner.jpg')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          borderTop: "3px solid #d4a514",
-          borderBottom: "3px solid #d4a514",
-          display: "flex",
-          alignItems: "center",
+          padding: "12px",
         }}
       >
         <div
           style={{
-            maxWidth: "1380px",
-            width: "100%",
-            margin: "0 auto",
-            padding: "70px 24px",
+            border: "1px solid #8d9391",
+            backgroundImage:
+              "linear-gradient(rgba(0,0,0,.58), rgba(0,0,0,.72)), url('/images/banner.jpg')",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            borderBottom: "5px solid #d9a628",
+            overflow: "hidden",
           }}
         >
-          <h1
-            style={{
-              color: "white",
-              fontSize: "clamp(52px, 9vw, 120px)",
-              lineHeight: "0.9",
-              fontWeight: 900,
-              margin: 0,
-              textTransform: "uppercase",
-            }}
-          >
-            SANews
-            <br />
-            Portal
-          </h1>
-
-          <p
-            style={{
-              color: "rgba(255,255,255,0.92)",
-              fontSize: "clamp(16px, 2vw, 26px)",
-              lineHeight: "1.8",
-              maxWidth: "850px",
-              marginTop: "30px",
-              marginBottom: "38px",
-            }}
-          >
-            Delivering professional broadcasts, media coverage,
-            journalism services, and newsroom roleplay experiences
-            inside Novelty Roleplay.
-          </p>
-
           <div
+            className="hero-wrapper"
             style={{
-              display: "flex",
-              gap: "16px",
-              flexWrap: "wrap",
-              marginBottom: "60px",
+              padding: "34px 42px",
             }}
           >
-            <Link
-              href="/newsroom"
+            {/* HEADER */}
+            <div
+              className="hero-header"
               style={{
-                background: "#d4a514",
-                color: "#111",
-                padding: "18px 30px",
-                textDecoration: "none",
-                fontWeight: 900,
-                textTransform: "uppercase",
-                letterSpacing: "2px",
-                fontSize: "15px",
+                display: "flex",
+                alignItems: "center",
+                gap: "18px",
               }}
             >
-              View Newsroom
-            </Link>
+              <img
+                src="/images/logo.png"
+                alt="SANews"
+                className="hero-logo"
+                style={{
+                  width: "78px",
+                  flexShrink: 0,
+                }}
+              />
 
-            <Link
-              href="/recruitment"
-              style={{
-                border: "1px solid rgba(255,255,255,0.3)",
-                color: "white",
-                padding: "18px 30px",
-                textDecoration: "none",
-                fontWeight: 900,
-                textTransform: "uppercase",
-                letterSpacing: "2px",
-                fontSize: "15px",
-                background: "rgba(0,0,0,0.15)",
-              }}
-            >
-              Recruitment
-            </Link>
-          </div>
-
-          <div
-            style={{
-              display: "flex",
-              gap: "60px",
-              flexWrap: "wrap",
-            }}
-          >
-            {[
-              ["18", "Active Members"],
-              ["03", "Media Divisions"],
-              ["2026", "Founded"],
-            ].map(([number, label], index) => (
-              <div key={index}>
-                <div
+              <div
+                style={{
+                  minWidth: 0,
+                }}
+              >
+                <h1
+                  className="hero-title"
                   style={{
                     color: "white",
-                    fontSize: "clamp(56px, 7vw, 96px)",
+                    margin: 0,
                     fontWeight: 900,
-                    lineHeight: "1",
+                    lineHeight: 1,
+                    fontSize: "54px",
+                    textTransform: "uppercase",
+                    letterSpacing: "-1px",
                   }}
                 >
-                  {number}
-                </div>
+                  SANEWS PORTAL
+                </h1>
 
                 <div
+                  className="hero-subtitle"
                   style={{
-                    color: "white",
-                    fontSize: "13px",
-                    letterSpacing: "5px",
-                    textTransform: "uppercase",
-                    fontWeight: 700,
                     marginTop: "10px",
+                    color: "#d9a628",
+                    fontWeight: 700,
+                    letterSpacing: "6px",
+                    fontSize: "15px",
                   }}
                 >
-                  {label}
+                  OFFICIAL JOURNALISM NETWORK
                 </div>
               </div>
-            ))}
+            </div>
+
+            {/* DESC */}
+            <p
+              className="hero-desc"
+              style={{
+                color: "white",
+                fontSize: "17px",
+                lineHeight: "38px",
+                maxWidth: "1100px",
+                marginTop: "36px",
+                marginBottom: 0,
+              }}
+            >
+              Delivering broadcasts, professional journalism,
+              media coverage, event publication, and official
+              newsroom operations inside Novelty Roleplay.
+            </p>
+
+            {/* STATS */}
+            <div
+              className="hero-stats"
+              style={{
+                display: "flex",
+                gap: "55px",
+                marginTop: "42px",
+                alignItems: "flex-start",
+                flexWrap: "wrap",
+              }}
+            >
+              {/* ACTIVE */}
+              <div className="stat-box">
+                <div
+                  className="stat-number"
+                  style={{
+                    color: "white",
+                    fontSize: "72px",
+                    fontWeight: 900,
+                    lineHeight: 1,
+                  }}
+                >
+                  18
+                </div>
+
+                <div
+                  className="stat-label"
+                  style={{
+                    color: "#d9a628",
+                    fontSize: "15px",
+                    letterSpacing: "4px",
+                    marginTop: "10px",
+                    fontWeight: 700,
+                  }}
+                >
+                  ACTIVE MEMBERS
+                </div>
+              </div>
+
+              {/* DIVISION */}
+              <div className="stat-box">
+                <div
+                  className="stat-number"
+                  style={{
+                    color: "white",
+                    fontSize: "72px",
+                    fontWeight: 900,
+                    lineHeight: 1,
+                  }}
+                >
+                  3
+                </div>
+
+                <div
+                  className="stat-label"
+                  style={{
+                    color: "#d9a628",
+                    fontSize: "15px",
+                    letterSpacing: "4px",
+                    marginTop: "10px",
+                    fontWeight: 700,
+                  }}
+                >
+                  DIVISIONS
+                </div>
+              </div>
+
+              {/* FOUNDED */}
+              <div className="stat-box founded-box">
+                <div
+                  className="stat-number"
+                  style={{
+                    color: "white",
+                    fontSize: "72px",
+                    fontWeight: 900,
+                    lineHeight: 1,
+                  }}
+                >
+                  2026
+                </div>
+
+                <div
+                  className="stat-label"
+                  style={{
+                    color: "#d9a628",
+                    fontSize: "15px",
+                    letterSpacing: "4px",
+                    marginTop: "10px",
+                    fontWeight: 700,
+                  }}
+                >
+                  FOUNDED
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -164,317 +212,230 @@ export default function HomePage() {
       {/* CONTENT */}
       <section
         style={{
-          maxWidth: "1380px",
-          margin: "24px auto 0",
-          padding: "0 16px 60px",
+          padding: "0 12px 30px",
         }}
       >
         <div
+          className="content-grid"
           style={{
             display: "grid",
-            gridTemplateColumns: "2fr 1fr",
-            gap: "22px",
+            gridTemplateColumns: "1.5fr 1fr",
+            gap: "18px",
+            alignItems: "start",
           }}
-          className="home-layout"
         >
           {/* LEFT */}
           <div>
-            {/* FEATURED */}
+            {/* ANNOUNCEMENT */}
             <div
               style={{
-                background: "#ecefed",
-                border: "1px solid #bcc3c0",
-                marginBottom: "20px",
+                border: "1px solid #9da4a2",
+                background: "#d9dddd",
+                marginBottom: "18px",
               }}
             >
               <div
                 style={{
-                  background: "#173f7a",
-                  padding: "16px 24px",
-                  borderBottom: "3px solid #d4a514",
+                  background:
+                    "linear-gradient(to right, #001b49, #123d82)",
+                  color: "white",
+                  padding: "16px 20px",
+                  borderBottom: "4px solid #d9a628",
+                  fontWeight: 900,
+                  fontSize: "17px",
+                  letterSpacing: "1px",
                 }}
               >
-                <h2
-                  style={{
-                    color: "white",
-                    margin: 0,
-                    fontSize: "clamp(24px, 4vw, 42px)",
-                    fontWeight: 900,
-                    textTransform: "uppercase",
-                    lineHeight: "1",
-                  }}
-                >
-                  Featured Coverage
-                </h2>
+                OFFICIAL ANNOUNCEMENT
               </div>
 
-              <div style={{ padding: "28px" }}>
-                <p
-                  style={{
-                    color: "#7d7d7d",
-                    fontSize: "12px",
-                    letterSpacing: "4px",
-                    fontWeight: 700,
-                    textTransform: "uppercase",
-                    marginBottom: "14px",
-                    lineHeight: "2",
-                  }}
-                >
-                  Internal Newsroom Report
-                </p>
-
-                <h3
-                  style={{
-                    fontSize: "clamp(30px, 5vw, 64px)",
-                    lineHeight: "1",
-                    margin: "0 0 20px 0",
-                    fontWeight: 900,
-                    textTransform: "uppercase",
-                    color: "#111",
-                    wordBreak: "break-word",
-                  }}
-                >
-                  SANews Expands Media Operations Across Novelty
-                  Roleplay
-                </h3>
-
-                <p
-                  style={{
-                    fontSize: "17px",
-                    lineHeight: "1.9",
-                    color: "#2e2e2e",
-                    marginBottom: "28px",
-                  }}
-                >
-                  SANews continues strengthening journalism services
-                  through professional event coverage, newsroom
-                  management, and recruitment expansion programs.
-                </p>
-
-                <button
-                  style={{
-                    background: "#d4a514",
-                    border: "none",
-                    padding: "14px 22px",
-                    fontWeight: 800,
-                    textTransform: "uppercase",
-                    cursor: "pointer",
-                    letterSpacing: "1px",
-                  }}
-                >
-                  Read Full Article
-                </button>
+              <div
+                style={{
+                  padding: "20px",
+                  color: "#1f1f1f",
+                  lineHeight: "30px",
+                  fontSize: "15px",
+                }}
+              >
+                SANews administration officially announces
+                that newsroom publication services are
+                currently active. All broadcast personnel are
+                expected to maintain publication quality,
+                operational professionalism, and organizational
+                media standards throughout newsroom activities.
               </div>
             </div>
 
-            {/* LATEST */}
+            {/* NETWORK STATUS */}
             <div
               style={{
-                background: "#ecefed",
-                border: "1px solid #bcc3c0",
+                border: "1px solid #9da4a2",
+                background: "#d9dddd",
               }}
             >
               <div
                 style={{
-                  background: "#173f7a",
-                  padding: "16px 24px",
-                  borderBottom: "3px solid #d4a514",
+                  background:
+                    "linear-gradient(to right, #001b49, #123d82)",
+                  color: "white",
+                  padding: "16px 20px",
+                  borderBottom: "4px solid #d9a628",
+                  fontWeight: 900,
+                  fontSize: "17px",
                 }}
               >
-                <h2
-                  style={{
-                    color: "white",
-                    margin: 0,
-                    fontSize: "clamp(24px, 4vw, 42px)",
-                    fontWeight: 900,
-                    textTransform: "uppercase",
-                  }}
-                >
-                  Latest Broadcast
-                </h2>
+                NETWORK STATUS
               </div>
 
-              <div style={{ padding: "20px" }}>
-                {[
-                  "SANews recruitment batch officially opened.",
-                  "Weekly staff evaluation scheduled Saturday.",
-                  "Broadcast coverage service now available.",
-                  "Press division begins internal restructuring.",
-                ].map((item, index) => (
-                  <div
-                    key={index}
-                    style={{
-                      background: "#dcdedd",
-                      border: "1px solid #bcc3c0",
-                      padding: "18px",
-                      marginBottom: "12px",
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "18px",
-                    }}
-                  >
-                    <div
+              <table
+                style={{
+                  width: "100%",
+                  borderCollapse: "collapse",
+                }}
+              >
+                <tbody>
+                  <tr>
+                    <td
                       style={{
-                        fontSize: "28px",
-                        fontWeight: 900,
-                        color: "#173f7a",
-                        minWidth: "52px",
+                        padding: "14px",
+                        border: "1px solid #b8bcbc",
+                        fontWeight: 700,
+                        width: "35%",
+                        background: "#cfd4d1",
                       }}
                     >
-                      0{index + 1}
-                    </div>
+                      Operational Status
+                    </td>
 
-                    <div>
-                      <div
-                        style={{
-                          fontSize: "11px",
-                          letterSpacing: "2px",
-                          textTransform: "uppercase",
-                          color: "#7d7d7d",
-                          fontWeight: 700,
-                          marginBottom: "4px",
-                        }}
-                      >
-                        Internal News
-                      </div>
+                    <td
+                      style={{
+                        padding: "14px",
+                        border: "1px solid #b8bcbc",
+                        color: "green",
+                        fontWeight: 700,
+                      }}
+                    >
+                      ONLINE
+                    </td>
+                  </tr>
 
-                      <div
-                        style={{
-                          fontWeight: 700,
-                          fontSize: "17px",
-                          color: "#111",
-                          lineHeight: "1.5",
-                        }}
-                      >
-                        {item}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
+                  <tr>
+                    <td
+                      style={{
+                        padding: "14px",
+                        border: "1px solid #b8bcbc",
+                        fontWeight: 700,
+                        background: "#cfd4d1",
+                      }}
+                    >
+                      Publication System
+                    </td>
+
+                    <td
+                      style={{
+                        padding: "14px",
+                        border: "1px solid #b8bcbc",
+                      }}
+                    >
+                      SANews Newsroom CMS
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td
+                      style={{
+                        padding: "14px",
+                        border: "1px solid #b8bcbc",
+                        fontWeight: 700,
+                        background: "#cfd4d1",
+                      }}
+                    >
+                      Broadcast Network
+                    </td>
+
+                    <td
+                      style={{
+                        padding: "14px",
+                        border: "1px solid #b8bcbc",
+                      }}
+                    >
+                      Active
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
 
           {/* RIGHT */}
           <div>
-            {/* QUICK ACCESS */}
             <div
               style={{
-                background: "#ecefed",
-                border: "1px solid #bcc3c0",
-                marginBottom: "20px",
+                border: "1px solid #9da4a2",
+                background: "#d9dddd",
               }}
             >
               <div
                 style={{
-                  background: "#173f7a",
+                  background:
+                    "linear-gradient(to right, #001b49, #123d82)",
+                  color: "white",
                   padding: "16px 20px",
-                  borderBottom: "3px solid #d4a514",
+                  borderBottom: "4px solid #d9a628",
+                  fontWeight: 900,
+                  fontSize: "17px",
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
                 }}
               >
-                <h3
+                <span>LATEST BROADCAST</span>
+
+                <Link
+                  href="/newsroom"
                   style={{
-                    color: "white",
-                    margin: 0,
-                    fontSize: "18px",
-                    letterSpacing: "4px",
-                    textTransform: "uppercase",
-                    fontWeight: 800,
+                    color: "#d9a628",
+                    fontSize: "12px",
+                    textDecoration: "none",
                   }}
                 >
-                  Quick Access
-                </h3>
-              </div>
-
-              <div style={{ padding: "16px" }}>
-                <Link href="/about" style={quickBox}>
-                  About SANews
-                </Link>
-
-                <Link href="/structure" style={quickBox}>
-                  Organization Structure
-                </Link>
-
-                <Link href="/rules" style={quickBox}>
-                  Citizen & SANews Rules
-                </Link>
-
-                <Link href="/services" style={quickBox}>
-                  Official Services
+                  VIEW ALL
                 </Link>
               </div>
-            </div>
 
-            {/* OFFICIAL LINKS */}
-            <div
-              style={{
-                background: "#ecefed",
-                border: "1px solid #bcc3c0",
-                marginBottom: "20px",
-              }}
-            >
-              <div
-                style={{
-                  background: "#173f7a",
-                  padding: "16px 20px",
-                  borderBottom: "3px solid #d4a514",
-                }}
-              >
-                <h3
-                  style={{
-                    color: "white",
-                    margin: 0,
-                    fontSize: "18px",
-                    fontWeight: 900,
-                    textTransform: "uppercase",
-                  }}
-                >
-                  Official Links
-                </h3>
-              </div>
-
-              <div style={{ padding: "16px" }}>
-                {[
-                  [
-                    "SANews Official Discord",
-                    "https://bit.ly/sanewsnvrp",
-                  ],
-                  [
-                    "Novelty Official Discord",
-                    "https://bit.ly/noveltyrp",
-                  ],
-                  ["Novelty Server IP", "104.234.180.208:7001"],
-                ].map(([title, link], index) => (
-                  <div
-                    key={index}
+              <div>
+                {[1, 2, 3, 4].map((item) => (
+                  <Link
+                    key={item}
+                    href="/newsroom"
                     style={{
-                      background: "#dcdedd",
+                      display: "block",
                       padding: "16px",
-                      borderLeft: "3px solid #d4a514",
-                      marginBottom: "12px",
+                      borderBottom: "1px solid #b7bbbb",
+                      textDecoration: "none",
+                      color: "#111",
                     }}
                   >
                     <div
                       style={{
-                        fontWeight: 900,
-                        textTransform: "uppercase",
-                        marginBottom: "8px",
+                        fontWeight: 800,
+                        marginBottom: "6px",
                         fontSize: "15px",
                       }}
                     >
-                      {title}
+                      SANews Operational Broadcast #{item}
                     </div>
 
                     <div
                       style={{
-                        color: "#173f7a",
-                        wordBreak: "break-word",
-                        fontSize: "14px",
+                        fontSize: "13px",
+                        color: "#555",
                       }}
                     >
-                      {link}
+                      Official newsroom publication
+                      operations.
                     </div>
-                  </div>
+                  </Link>
                 ))}
               </div>
             </div>
@@ -482,10 +443,91 @@ export default function HomePage() {
         </div>
       </section>
 
-      <style>{`
+      <style global>{`
+        * {
+          box-sizing: border-box;
+        }
+
+        body {
+          margin: 0;
+          overflow-x: hidden;
+          width: 100%;
+        }
+
         @media (max-width: 900px) {
-          .home-layout {
+          .hero-wrapper {
+            padding: 24px 18px !important;
+          }
+
+          .hero-header {
+            align-items: flex-start !important;
+          }
+
+          .hero-logo {
+            width: 58px !important;
+          }
+
+          .hero-title {
+            font-size: 34px !important;
+            line-height: 1.1 !important;
+          }
+
+          .hero-subtitle {
+            font-size: 11px !important;
+            letter-spacing: 3px !important;
+          }
+
+          .hero-desc {
+            font-size: 14px !important;
+            line-height: 28px !important;
+            margin-top: 24px !important;
+          }
+
+          .hero-stats {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr !important;
+            gap: 24px !important;
+            margin-top: 32px !important;
+          }
+
+          .founded-box {
+            grid-column: span 2;
+          }
+
+          .stat-number {
+            font-size: 56px !important;
+          }
+
+          .stat-label {
+            font-size: 12px !important;
+            letter-spacing: 2px !important;
+          }
+
+          .content-grid {
             grid-template-columns: 1fr !important;
+          }
+        }
+
+        @media (max-width: 600px) {
+          .hero-title {
+            font-size: 28px !important;
+          }
+
+          .hero-logo {
+            width: 50px !important;
+          }
+
+          .hero-wrapper {
+            padding: 22px 14px !important;
+          }
+
+          .hero-desc {
+            font-size: 13px !important;
+            line-height: 25px !important;
+          }
+
+          .stat-number {
+            font-size: 48px !important;
           }
         }
       `}</style>

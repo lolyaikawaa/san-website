@@ -1,224 +1,288 @@
 "use client";
 
-import { useState } from "react";
-import { supabase } from "@/lib/supabase";
+import Navbar from "@/components/navbar/Navbar";
+import Link from "next/link";
 
-export default function AdminNewsroomPage() {
-  const [title, setTitle] = useState("");
-  const [slug, setSlug] = useState("");
-  const [category, setCategory] = useState("");
-  const [author, setAuthor] = useState("");
-  const [content, setContent] = useState("");
-  const [image, setImage] = useState<File | null>(null);
-
-  async function handlePublish() {
-    let imageUrl = "";
-
-    /* UPLOAD IMAGE */
-    if (image) {
-      const fileName = `${Date.now()}-${image.name}`;
-
-      const { error: uploadError } = await supabase.storage
-        .from("newsroom")
-        .upload(fileName, image);
-
-      if (uploadError) {
-        console.log(uploadError);
-        alert(uploadError.message);
-        return;
-      }
-
-      const { data } = supabase.storage
-        .from("newsroom")
-        .getPublicUrl(fileName);
-
-      imageUrl = data.publicUrl;
-    }
-
-    /* INSERT DATABASE */
-    const { error } = await supabase
-      .from("newsletters")
-      .insert({
-        title,
-        slug,
-        category,
-        author,
-        content,
-        cover_image: imageUrl,
-      });
-
-    if (error) {
-      console.log(error);
-      alert(error.message);
-      return;
-    }
-
-    alert("Newsletter berhasil dipublish");
-
-    setTitle("");
-    setSlug("");
-    setCategory("");
-    setAuthor("");
-    setContent("");
-    setImage(null);
-  }
-
+export default function NewsroomPage() {
   return (
     <main
       style={{
-        background: "#d7dfdc",
+        background: "#cfd4d1",
         minHeight: "100vh",
-        padding: "40px 20px",
+        fontFamily: "Arial",
       }}
     >
-      <div
+      <Navbar />
+
+      {/* HEADER */}
+      <section
         style={{
-          maxWidth: "1000px",
-          margin: "0 auto",
-          background: "#ecefed",
-          border: "1px solid #bcc3c0",
+          padding: "12px",
         }}
       >
-        {/* HEADER */}
         <div
           style={{
-            background: "#173f7a",
-            padding: "22px 28px",
-            borderBottom: "3px solid #d4a514",
+            background:
+              "linear-gradient(to right, #001b49, #123d82)",
+            border: "1px solid #7e8583",
+            borderBottom: "5px solid #d9a628",
           }}
         >
-          <h1
+          <div
+            className="newsroom-header"
             style={{
-              margin: 0,
-              color: "white",
-              fontSize: "42px",
-              fontWeight: 900,
-              textTransform: "uppercase",
+              padding: "34px 40px",
             }}
           >
-            SANews Dashboard
-          </h1>
-        </div>
-
-        {/* FORM */}
-        <div
-          style={{
-            padding: "30px",
-          }}
-        >
-          {/* TITLE */}
-          <div style={{ marginBottom: "20px" }}>
-            <label style={label}>Newsletter Title</label>
-
-            <input
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              style={input}
-              placeholder="Monthly Internal Report"
-            />
-          </div>
-
-          {/* SLUG */}
-          <div style={{ marginBottom: "20px" }}>
-            <label style={label}>Slug</label>
-
-            <input
-              value={slug}
-              onChange={(e) => setSlug(e.target.value)}
-              style={input}
-              placeholder="monthly-internal-report"
-            />
-          </div>
-
-          {/* CATEGORY */}
-          <div style={{ marginBottom: "20px" }}>
-            <label style={label}>Category</label>
-
-            <input
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-              style={input}
-              placeholder="Department Newsletter"
-            />
-          </div>
-
-          {/* AUTHOR */}
-          <div style={{ marginBottom: "20px" }}>
-            <label style={label}>Author</label>
-
-            <input
-              value={author}
-              onChange={(e) => setAuthor(e.target.value)}
-              style={input}
-              placeholder="Written by SANews Staff"
-            />
-          </div>
-
-          {/* CONTENT */}
-          <div style={{ marginBottom: "20px" }}>
-            <label style={label}>Content</label>
-
-            <textarea
-              value={content}
-              onChange={(e) => setContent(e.target.value)}
+            <div
               style={{
-                ...input,
-                minHeight: "260px",
-                resize: "vertical",
+                color: "#d9a628",
+                fontWeight: 800,
+                letterSpacing: "5px",
+                fontSize: "12px",
+                marginBottom: "16px",
               }}
-              placeholder="Isi newsletter..."
-            />
+            >
+              SAN ANDREAS OFFICIAL MEDIA NETWORK
+            </div>
+
+            <h1
+              style={{
+                margin: 0,
+                color: "white",
+                fontSize: "56px",
+                fontWeight: 900,
+                lineHeight: 1,
+                textTransform: "uppercase",
+              }}
+            >
+              Newsroom Broadcast
+            </h1>
+
+            <p
+              style={{
+                color: "white",
+                marginTop: "26px",
+                maxWidth: "900px",
+                lineHeight: "34px",
+                fontSize: "16px",
+              }}
+            >
+              Official SANews publication archive,
+              journalism broadcasts, public announcements,
+              and state media coverage.
+            </p>
           </div>
-
-          {/* IMAGE */}
-          <div style={{ marginBottom: "28px" }}>
-            <label style={label}>Cover Image</label>
-
-            <input
-              type="file"
-              onChange={(e) =>
-                setImage(e.target.files?.[0] || null)
-              }
-            />
-          </div>
-
-          {/* BUTTON */}
-          <button
-            onClick={handlePublish}
-            style={{
-              background: "#173f7a",
-              color: "white",
-              border: "none",
-              padding: "18px 26px",
-              fontWeight: 900,
-              textTransform: "uppercase",
-              letterSpacing: "2px",
-              cursor: "pointer",
-              borderBottom: "3px solid #d4a514",
-            }}
-          >
-            Publish Newsletter
-          </button>
         </div>
-      </div>
+      </section>
+
+      {/* CONTENT */}
+      <section
+        style={{
+          padding: "0 12px 30px",
+        }}
+      >
+        <div
+          className="news-grid"
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1.5fr .7fr",
+            gap: "18px",
+          }}
+        >
+          {/* LEFT */}
+          <div>
+            {[1, 2, 3, 4, 5].map((item) => (
+              <Link
+                key={item}
+                href={`/newsroom/post-${item}`}
+                style={{
+                  display: "block",
+                  textDecoration: "none",
+                  color: "#111",
+                  marginBottom: "18px",
+                  border: "1px solid #979e9b",
+                  background: "#d9dddd",
+                }}
+              >
+                <div
+                  style={{
+                    background:
+                      "linear-gradient(to right, #001b49, #123d82)",
+                    color: "white",
+                    padding: "14px 18px",
+                    borderBottom:
+                      "4px solid #d9a628",
+                    fontWeight: 900,
+                    fontSize: "16px",
+                  }}
+                >
+                  OFFICIAL PUBLICATION #{item}
+                </div>
+
+                <div
+                  style={{
+                    padding: "18px",
+                  }}
+                >
+                  <div
+                    style={{
+                      fontWeight: 900,
+                      fontSize: "28px",
+                      marginBottom: "14px",
+                      textTransform: "uppercase",
+                    }}
+                  >
+                    SANews Operational Broadcast
+                  </div>
+
+                  <div
+                    style={{
+                      fontSize: "14px",
+                      lineHeight: "30px",
+                      color: "#333",
+                    }}
+                  >
+                    Official newsroom publication
+                    regarding SANews internal operations,
+                    state media activity, and public
+                    journalism coverage.
+                  </div>
+
+                  <div
+                    style={{
+                      marginTop: "18px",
+                      color: "#666",
+                      fontSize: "12px",
+                      fontWeight: 700,
+                      letterSpacing: "2px",
+                    }}
+                  >
+                    PUBLICATION DIVISION
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          {/* RIGHT */}
+          <div>
+            {/* STATUS */}
+            <div
+              style={{
+                border: "1px solid #979e9b",
+                background: "#d9dddd",
+                marginBottom: "18px",
+              }}
+            >
+              <div
+                style={{
+                  background:
+                    "linear-gradient(to right, #001b49, #123d82)",
+                  color: "white",
+                  padding: "14px 18px",
+                  borderBottom: "4px solid #d9a628",
+                  fontWeight: 900,
+                  fontSize: "16px",
+                }}
+              >
+                NETWORK STATUS
+              </div>
+
+              <div
+                style={{
+                  padding: "18px",
+                }}
+              >
+                <div
+                  style={{
+                    color: "green",
+                    fontWeight: 900,
+                    fontSize: "14px",
+                  }}
+                >
+                  ● ONLINE
+                </div>
+
+                <div
+                  style={{
+                    marginTop: "16px",
+                    lineHeight: "28px",
+                    fontSize: "14px",
+                  }}
+                >
+                  SANews newsroom publication system is
+                  currently operational.
+                </div>
+              </div>
+            </div>
+
+            {/* CATEGORY */}
+            <div
+              style={{
+                border: "1px solid #979e9b",
+                background: "#d9dddd",
+              }}
+            >
+              <div
+                style={{
+                  background:
+                    "linear-gradient(to right, #001b49, #123d82)",
+                  color: "white",
+                  padding: "14px 18px",
+                  borderBottom: "4px solid #d9a628",
+                  fontWeight: 900,
+                  fontSize: "16px",
+                }}
+              >
+                BROADCAST CATEGORY
+              </div>
+
+              <div
+                style={{
+                  padding: "18px",
+                }}
+              >
+                {[
+                  "PUBLICATION",
+                  "INTERVIEW",
+                  "EVENT COVERAGE",
+                  "STATE NEWS",
+                ].map((cat) => (
+                  <div
+                    key={cat}
+                    style={{
+                      padding: "12px 0",
+                      borderBottom:
+                        "1px solid #b8bcbc",
+                      fontWeight: 700,
+                      fontSize: "14px",
+                    }}
+                  >
+                    {cat}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <style global>{`
+        @media (max-width: 900px) {
+          .news-grid {
+            grid-template-columns: 1fr !important;
+          }
+
+          .newsroom-header {
+            padding: 24px 18px !important;
+          }
+
+          h1 {
+            font-size: 34px !important;
+          }
+        }
+      `}</style>
     </main>
   );
 }
-
-const label = {
-  display: "block",
-  marginBottom: "10px",
-  fontWeight: 800,
-  textTransform: "uppercase" as const,
-  fontSize: "13px",
-  letterSpacing: "2px",
-};
-
-const input = {
-  width: "100%",
-  padding: "16px",
-  border: "1px solid #bcc3c0",
-  background: "white",
-  fontSize: "16px",
-  outline: "none",
-};

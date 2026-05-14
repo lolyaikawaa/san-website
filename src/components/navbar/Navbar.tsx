@@ -4,15 +4,14 @@ import Link from "next/link";
 import { useState } from "react";
 
 const navItems = [
-  { name: "Home", href: "/" },
-  { name: "About", href: "/about" },
-  { name: "Structure", href: "/structure" },
-  { name: "Rules", href: "/rules" },
-  { name: "Services", href: "/services" },
-  { name: "Recruitment", href: "/recruitment" },
-  { name: "Newsroom", href: "/newsroom" },
-  { name: "Gallery", href: "/gallery" },
-  { name: "Dashboard", href: "/admin/newsroom" },
+  { name: "HOME", href: "/" },
+  { name: "ABOUT", href: "/about" },
+  { name: "STRUCTURE", href: "/structure" },
+  { name: "RULES", href: "/rules" },
+  { name: "SERVICES", href: "/services" },
+  { name: "NEWSROOM", href: "/newsroom" },
+  { name: "RECRUITMENT", href: "/recruitment" },
+  { name: "GALLERY", href: "/gallery" },
 ];
 
 export default function Navbar() {
@@ -22,146 +21,207 @@ export default function Navbar() {
     <>
       {/* TOP BAR */}
       <div
+        className="topbar"
         style={{
-          background: "#041f4d",
+          background: "#001634",
+          borderBottom: "1px solid #17396d",
           color: "#d9a628",
-          fontSize: "11px",
-          fontWeight: 700,
-          letterSpacing: "2px",
-          padding: "10px 18px",
           display: "flex",
           justifyContent: "space-between",
-          flexWrap: "wrap",
-          gap: "10px",
+          alignItems: "center",
+          padding: "9px 18px",
+          fontSize: "10px",
+          fontWeight: 800,
+          letterSpacing: "3px",
+          textTransform: "uppercase",
+          overflow: "hidden",
         }}
       >
         <div
+          className="topbar-left"
           style={{
             display: "flex",
-            gap: "24px",
-            flexWrap: "wrap",
+            gap: "28px",
+            alignItems: "center",
+            whiteSpace: "nowrap",
           }}
         >
           <span>SANews Official Journalism Network</span>
           <span>Novelty Official Discord</span>
-          <span>Network Broadcast Services</span>
         </div>
 
-        <span style={{ color: "#ffffff" }}>
+        <div
+          style={{
+            color: "white",
+            fontSize: "10px",
+            whiteSpace: "nowrap",
+          }}
+        >
           ▪ NETWORK OPERATIONAL
-        </span>
+        </div>
       </div>
 
-      {/* MAIN NAVBAR */}
+      {/* NAVBAR */}
       <nav
         style={{
-          background: "#08285c",
-          borderBottom: "3px solid #d9a628",
-          position: "sticky",
-          top: 0,
-          zIndex: 999,
+          background: "#0a2b63",
+          borderBottom: "4px solid #d9a628",
+          overflow: "hidden",
         }}
       >
         <div
           style={{
-            maxWidth: "1750px",
-            margin: "0 auto",
-            padding: "0 18px",
-            minHeight: "82px",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            gap: "20px",
+            minHeight: "82px",
+            width: "100%",
           }}
         >
           {/* LOGO */}
-          <div
+          <Link
+            href="/"
             style={{
               display: "flex",
               alignItems: "center",
               gap: "14px",
-              minWidth: "fit-content",
+              padding: "0 18px",
+              textDecoration: "none",
+              minWidth: 0,
+              flexShrink: 1,
             }}
           >
             <img
               src="/images/logo.png"
               alt="SANews"
+              className="logo-image"
               style={{
-                width: "54px",
+                width: "52px",
+                height: "52px",
+                objectFit: "contain",
+                flexShrink: 0,
               }}
             />
 
-            <div>
-              <h1
+            <div
+              style={{
+                minWidth: 0,
+              }}
+            >
+              <div
+                className="logo-title"
                 style={{
-                  margin: 0,
                   color: "white",
-                  fontSize: "24px",
                   fontWeight: 900,
-                  lineHeight: "1",
+                  fontSize: "24px",
+                  lineHeight: 1,
+                  whiteSpace: "nowrap",
                 }}
               >
                 SANews Agency
-              </h1>
+              </div>
 
-              <p
+              <div
+                className="logo-subtitle"
                 style={{
-                  margin: "4px 0 0",
                   color: "#d9a628",
-                  fontSize: "10px",
-                  letterSpacing: "2px",
-                  fontWeight: 700,
+                  marginTop: "7px",
+                  fontSize: "11px",
+                  fontWeight: 800,
+                  letterSpacing: "3px",
+                  whiteSpace: "nowrap",
                 }}
               >
                 OFFICIAL MEDIA NETWORK
-              </p>
+              </div>
             </div>
-          </div>
+          </Link>
 
           {/* DESKTOP NAV */}
-          <div className="desktop-nav">
-            {navItems.map((item) => (
+          <div
+            className="desktop-nav"
+            style={{
+              display: "flex",
+              alignItems: "stretch",
+              marginLeft: "auto",
+              height: "82px",
+              flexShrink: 0,
+            }}
+          >
+            {/* MENU UTAMA */}
+            {navItems.slice(0, 5).map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
                 style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+
+                  minWidth: "98px",
+
+                  padding: "0 10px",
+
                   color: "white",
                   textDecoration: "none",
-                  fontWeight: 800,
-                  fontSize: "13px",
+                  fontWeight: 900,
+                  fontSize: "11px",
+
                   letterSpacing: "1px",
-                  textTransform: "uppercase",
+                  borderLeft:
+                    "1px solid rgba(255,255,255,.08)",
                 }}
               >
                 {item.name}
               </Link>
             ))}
+
+            {/* HAMBURGER */}
+            <button
+              onClick={() => setOpen(!open)}
+              style={{
+                width: "64px",
+                background: "#082453",
+                border: "none",
+                borderLeft:
+                  "1px solid rgba(255,255,255,.08)",
+                color: "white",
+                fontSize: "22px",
+                cursor: "pointer",
+                fontWeight: 900,
+              }}
+            >
+              ☰
+            </button>
           </div>
 
-          {/* HAMBURGER */}
+          {/* MOBILE BUTTON */}
           <button
             onClick={() => setOpen(!open)}
-            className="mobile-button"
+            className="mobile-btn"
             style={{
+              display: "none",
               background: "transparent",
               border: "none",
               color: "white",
-              fontSize: "30px",
+              fontSize: "34px",
+              padding: "0 18px",
               cursor: "pointer",
+              fontWeight: 900,
+              flexShrink: 0,
             }}
           >
             ☰
           </button>
         </div>
 
-        {/* MOBILE MENU */}
+        {/* DROPDOWN */}
         {open && (
           <div
             style={{
-              background: "#041f4d",
-              borderTop: "1px solid rgba(255,255,255,.1)",
-              display: "flex",
-              flexDirection: "column",
+              background: "#082453",
+              borderTop:
+                "1px solid rgba(255,255,255,.08)",
             }}
           >
             {navItems.map((item) => (
@@ -170,11 +230,15 @@ export default function Navbar() {
                 href={item.href}
                 onClick={() => setOpen(false)}
                 style={{
+                  display: "block",
                   color: "white",
-                  padding: "16px 20px",
                   textDecoration: "none",
-                  borderBottom: "1px solid rgba(255,255,255,.06)",
-                  fontWeight: 700,
+                  padding: "16px 18px",
+                  borderBottom:
+                    "1px solid rgba(255,255,255,.06)",
+                  fontWeight: 800,
+                  letterSpacing: "1px",
+                  fontSize: "13px",
                 }}
               >
                 {item.name}
@@ -184,26 +248,68 @@ export default function Navbar() {
         )}
       </nav>
 
-      <style jsx>{`
-        .desktop-nav {
-          display: flex;
-          gap: 18px;
-          align-items: center;
-          flex-wrap: wrap;
-          justify-content: flex-end;
+      <style global>{`
+        * {
+          box-sizing: border-box;
         }
 
-        .mobile-button {
-          display: none;
+        body {
+          margin: 0;
+          overflow-x: hidden;
         }
 
-        @media (max-width: 1100px) {
+        @media (max-width: 1200px) {
           .desktop-nav {
-            display: none;
+            display: none !important;
           }
 
-          .mobile-button {
-            display: block;
+          .mobile-btn {
+            display: block !important;
+          }
+        }
+
+        @media (max-width: 700px) {
+          .topbar {
+            display: none !important;
+          }
+
+          nav {
+            min-height: 74px !important;
+          }
+
+          .logo-image {
+            width: 44px !important;
+            height: 44px !important;
+          }
+
+          .logo-title {
+            font-size: 18px !important;
+          }
+
+          .logo-subtitle {
+            font-size: 8px !important;
+            letter-spacing: 2px !important;
+            margin-top: 5px !important;
+          }
+
+          .mobile-btn {
+            font-size: 28px !important;
+            padding: 0 14px !important;
+          }
+        }
+
+        @media (max-width: 500px) {
+          .logo-title {
+            font-size: 16px !important;
+          }
+
+          .logo-subtitle {
+            font-size: 7px !important;
+          }
+
+          .logo-image {
+            width: 40px !important;
+            height: 40px !important;
           }
         }
       `}</style>
